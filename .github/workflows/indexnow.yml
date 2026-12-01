@@ -1,13 +1,12 @@
 # Tells Bing (and other IndexNow search engines) the site changed.
-# Runs after GitHub Pages finishes publishing main. Free, no secrets:
+# Runs on each push to main, after a short wait so GitHub Pages can publish first. Free, no secrets:
 # the IndexNow key is public by design (it's the .txt file at the site root).
 name: IndexNow ping
 
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
     branches: [main]
+    paths-ignore: [".github/**"]
   workflow_dispatch:
 
 permissions:
@@ -15,10 +14,11 @@ permissions:
 
 jobs:
   ping:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Wait for GitHub Pages to publish
+        run: sleep 120
       - name: Send page URLs from sitemap.xml to IndexNow
         run: |
           KEY=d2acedbaa435148a2fe314868f11e0e0

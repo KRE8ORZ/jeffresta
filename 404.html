@@ -126,6 +126,33 @@ nav a{
 }
 
 </style>
+<script>
+/* Old PhotoShelter links (site moved Nov 2026): send them to the closest gallery.
+   Only old PhotoShelter paths are redirected, so typos of new pages still show this 404. */
+(function(){
+    var path = location.pathname.toLowerCase();
+    var old = /^\/(gallery|gallery-image|gallery-collection|gallery-slideshow|image|signup|img-email)(\/|-|$)/.test(path)
+        || /[?&]feed=/.test(location.search.toLowerCase());
+    if(!old) return;
+    var key = path;
+    try{ key = decodeURIComponent(path); }catch(e){}
+    key = key.replace(/[^a-z0-9]/g, "");
+    var artists = ["aaronlewis","adamduritz","alicecooper","aliceinchains","aliciakeys","apocalyptica","augustana","benjaminburnley","benjaminkowalewicz","billyidol","billytalent","blacklabelsociety","breakingbenjamin","brianaubert","brianheadwelch","chesterbennington","chevelle","chinomoreno","chriscornell","coreytaylor","countingcrows","daniellayus","davemustaine","davidgray","deftones","doylebramhall","dwightyoakam","erykahbadu","googoodolls","hayleywilliams","jacobyshaddix","jeffbeck","jenniferhudson","jerrycantrell","john5","johnrzeznik","jonathandavis","kerikelli","kerryking","korn","linkinpark","marilynmanson","megadeth","neilpeart","paparoach","paramore","peteloeffler","pinkfloyd","puddleofmudd","rancid","robzombie","rogerwaters","rush","seal","silversunpickups","slayer","slipknot","soundgarden","stevevai","stonesour","flaminglips","timarmstrong","tomaraya","waynecoyne","wesscantlin","williamduvall","zakkwylde"];
+    var dest = "/";
+    if(key.indexOf("balletart") > -1){
+        dest = "/ballet-art.html";
+    } else if(/ballet|nutcracker/.test(key)){
+        dest = "/ballet.html";
+    } else if(/cirque|kooza|performing/.test(key)){
+        dest = "/performing-arts.html";
+    } else {
+        for(var i = 0; i < artists.length; i++){
+            if(key.indexOf(artists[i]) > -1){ dest = "/concert.html"; break; }
+        }
+    }
+    location.replace(dest);
+})();
+</script>
 </head>
 <body>
 

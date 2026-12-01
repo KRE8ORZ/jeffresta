@@ -278,24 +278,29 @@ const gallery = document.getElementById('gallery');
 const images = [
 
 {
-    src:"images/ballet-art/Ballet_Art_01.jpg",
+    src:"images/ballet-art/Ballet_Art_01.jpg", width:2000, height:1500,
     alt:"Fine art ballet photograph exploring movement and form."
 },
 {
-    src:"images/ballet-art/Ballet_Art_02.jpg",
+    src:"images/ballet-art/Ballet_Art_02.jpg", width:2000, height:1500,
     alt:"Artistic ballet image emphasizing composition, light and motion."
 },
 {
-    src:"images/ballet-art/Ballet_Art_03.jpg",
+    src:"images/ballet-art/Ballet_Art_03.jpg", width:2000, height:1500,
     alt:"Dance-inspired fine art photograph created by Jeff Resta."
 }
 
 ];
 
-images.forEach(image => {
+images.forEach((image, index) => {
 
     const img = document.createElement('img');
 
+    // First few load right away, the rest load as they scroll into view
+    img.loading = index < 3 ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    img.width = image.width;
+    img.height = image.height;
     img.src = image.src;
     img.alt = image.alt;
     img.draggable = false;

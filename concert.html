@@ -341,6 +341,10 @@ const images = [
         alt:"Pete Loeffler of Chevelle performing live at Verizon Theatre in Grand Prairie, Texas."
     },
     {
+        src:"images/concert/Rob_Zombie_01.jpg",
+        alt:"Rob Zombie performing live at Dos Equis Pavilion in Dallas, Texas."
+    },
+    {
         src:"images/concert/Roger_Waters_Pink_Floyd_The_Wall_Tour_01.jpg",
         alt:"Roger Waters performing during The Wall tour at American Airlines Center in Dallas, Texas."
     },
@@ -363,6 +367,10 @@ const images = [
     {
         src:"images/concert/Wes_Scantlin_Puddle_Of_Mudd.jpg",
         alt:"Wes Scantlin of Puddle of Mudd performing live at Verizon Theatre in Grand Prairie, Texas."
+    },
+    {
+        src:"images/concert/William_DuVall_Alice_In_Chains_02.jpg",
+        alt:"William DuVall of Alice In Chains performing live at Dos Equis Pavilion in Dallas, Texas."
     },
     {
         src:"images/concert/Zakk_Wylde_Black_Label_Society_01.jpg",
@@ -397,6 +405,11 @@ function scrollGallery(amount){
 }
 
 gallery.addEventListener('wheel', function(e){
+    // Let sideways trackpad swipes scroll natively
+    if(Math.abs(e.deltaX) > Math.abs(e.deltaY)){
+        return;
+    }
+
     e.preventDefault();
     gallery.scrollLeft += e.deltaY;
 }, { passive:false });

@@ -289,75 +289,75 @@ const gallery = document.getElementById('gallery');
 const images = [
 
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_01.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_01.jpg", width:2000, height:1500,
 alt:"Contortion act performer from Cirque du Soleil KOOZA performing under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_02.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_02.jpg", width:1600, height:2000,
 alt:"Wheel of Death act from Cirque du Soleil KOOZA performing under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_03.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_03.jpg", width:1600, height:2000,
 alt:"Balancing on Chairs act from Cirque du Soleil KOOZA performing under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_04.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_04.jpg", width:1600, height:2000,
 alt:"Unicycle Duo act from Cirque du Soleil KOOZA performing under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_05.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_05.jpg", width:2000, height:1334,
 alt:"Balancing on Chairs act during a Cirque du Soleil KOOZA performance under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_06.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_06.jpg", width:2000, height:1334,
 alt:"Police Clown act from Cirque du Soleil KOOZA performing under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_07.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_07.jpg", width:2000, height:1334,
 alt:"Charivari act performer from Cirque du Soleil KOOZA performing under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_08.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_08.jpg", width:2000, height:1500,
 alt:"Contortion act from Cirque du Soleil KOOZA performing under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_09.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_09.jpg", width:2000, height:1500,
 alt:"The Trickster character from Cirque du Soleil KOOZA performing under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_10.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_10.jpg", width:1600, height:2000,
 alt:"The Trickster from Cirque du Soleil KOOZA appearing on stage under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_11.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_11.jpg", width:2000, height:1334,
 alt:"Icarian Games act from Cirque du Soleil KOOZA performing under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_12.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_12.jpg", width:2000, height:1500,
 alt:"Acrobats performing the Icarian Games act during Cirque du Soleil KOOZA under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_13.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_13.jpg", width:2000, height:1334,
 alt:"Stage performance from Cirque du Soleil KOOZA photographed under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_14.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_14.jpg", width:2000, height:1334,
 alt:"High Wire act performer from Cirque du Soleil KOOZA performing under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_15.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_15.jpg", width:2000, height:1500,
 alt:"Unicycle Duo act during Cirque du Soleil KOOZA under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_16.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_16.jpg", width:1334, height:2000,
 alt:"High Wire act from Cirque du Soleil KOOZA performing under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_17.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_17.jpg", width:2000, height:1500,
 alt:"High Wire act during a Cirque du Soleil KOOZA performance under the Big Top in Dallas, Texas."
 },
 {
-src:"images/performing-arts/Cirque_Du_Soleil_Kooza_18.jpg",
+src:"images/performing-arts/Cirque_Du_Soleil_Kooza_18.jpg", width:1334, height:2000,
 alt:"The Trickster appearing during the finale of Cirque du Soleil KOOZA under the Big Top in Dallas, Texas."
 }
 
@@ -379,10 +379,15 @@ return array;
 
 const randomizedImages = shuffle([...images]);
 
-randomizedImages.forEach(image => {
+randomizedImages.forEach((image, index) => {
 
 const img = document.createElement('img');
 
+// First few load right away, the rest load as they scroll into view
+img.loading = index < 3 ? 'eager' : 'lazy';
+img.decoding = 'async';
+img.width = image.width;
+img.height = image.height;
 img.src = image.src;
 img.alt = image.alt;
 img.draggable = false;

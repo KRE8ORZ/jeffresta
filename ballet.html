@@ -289,87 +289,87 @@ const gallery = document.getElementById('gallery');
 const images = [
 
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_01.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_01.jpg", width:2000, height:1500,
 alt:"Texas Ballet Theater dancers performing a mixed repertoire program under Artistic Director Ben Stevenson at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_02.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_02.jpg", width:1600, height:2000,
 alt:"Texas Ballet Theater performing a mixed repertoire ballet program at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_03.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_03.jpg", width:2000, height:1334,
 alt:"Texas Ballet Theater dancers performing a mixed repertoire production at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_04.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_04.jpg", width:2000, height:1334,
 alt:"Mixed repertoire ballet performance by Texas Ballet Theater at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_05.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_05.jpg", width:2000, height:1334,
 alt:"Texas Ballet Theater dancers performing a mixed repertoire production under Ben Stevenson at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_06.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_06.jpg", width:2000, height:1500,
 alt:"Texas Ballet Theater dancers in a mixed repertoire performance at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_07.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_07.jpg", width:2000, height:1334,
 alt:"Stage performance from a Texas Ballet Theater mixed repertoire program at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_08.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_08.jpg", width:2000, height:1600,
 alt:"Texas Ballet Theater mixed repertoire ballet performance at Bass Performance Hall in Fort Worth, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_09.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_09.jpg", width:2000, height:1334,
 alt:"Texas Ballet Theater dancers performing a mixed repertoire program at Bass Performance Hall in Fort Worth, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_10.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_10.jpg", width:2000, height:1600,
 alt:"Live Texas Ballet Theater mixed repertoire performance at Bass Performance Hall in Fort Worth, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_11.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_11.jpg", width:1600, height:2000,
 alt:"Texas Ballet Theater dancers performing choreographed movement during a mixed repertoire production at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_12.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_12.jpg", width:2000, height:1333,
 alt:"Texas Ballet Theater performing a mixed repertoire ballet program at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_13.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_13.jpg", width:1600, height:2000,
 alt:"Texas Ballet Theater performing Cinderella under Artistic Director Ben Stevenson at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_14.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_14.jpg", width:2000, height:1333,
 alt:"Texas Ballet Theater dancers performing Romeo and Juliet at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_15.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_15.jpg", width:2000, height:1333,
 alt:"Texas Ballet Theater mixed repertoire performance on stage at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_16.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_16.jpg", width:1333, height:2000,
 alt:"Texas Ballet Theater dancers performing Romeo and Juliet at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_17.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_17.jpg", width:2000, height:2000,
 alt:"Stage scene from a Texas Ballet Theater mixed repertoire production at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_18.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_18.jpg", width:1333, height:2000,
 alt:"Texas Ballet Theater mixed repertoire ballet performance at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_19.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_19.jpg", width:2000, height:1500,
 alt:"Dancers performing during a Texas Ballet Theater mixed repertoire production at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_20.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_20.jpg", width:2000, height:1500,
 alt:"Texas Ballet Theater live performance at Winspear Opera House in Dallas, Texas."
 },
 {
-src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_21.jpg",
+src:"images/ballet/Texas_Ballet_Theater_Ben_Stevenson_21.jpg", width:2000, height:1333,
 alt:"Texas Ballet Theater performing Cinderella at Winspear Opera House in Dallas, Texas."
 }
 
@@ -391,10 +391,15 @@ return array;
 
 const randomizedImages = shuffle([...images]);
 
-randomizedImages.forEach(image => {
+randomizedImages.forEach((image, index) => {
 
 const img = document.createElement('img');
 
+// First few load right away, the rest load as they scroll into view
+img.loading = index < 3 ? 'eager' : 'lazy';
+img.decoding = 'async';
+img.width = image.width;
+img.height = image.height;
 img.src = image.src;
 img.alt = image.alt;
 img.draggable = false;

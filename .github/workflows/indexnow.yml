@@ -1,0 +1,32 @@
+# Tells Bing (and other IndexNow search engines) the site changed.
+# Runs after GitHub Pages finishes publishing main. Free, no secrets:
+# the IndexNow key is public by design (it's the .txt file at the site root).
+name: IndexNow ping
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send page URLs from sitemap.xml to IndexNow
+        run: |
+          KEY=d2acedbaa435148a2fe314868f11e0e0
+          URLS=$(grep -oP '(?<=<loc>)[^<]+' sitemap.xml | jq -R . | jq -sc .)
+          echo "Sending: $URLS"
+          BODY=$(jq -nc --arg k "$KEY" --argjson u "$URLS" \
+            '{host:"www.jeffresta.com", key:$k, keyLocation:("https://www.jeffresta.com/"+$k+".txt"), urlList:$u}')
+          CODE=$(curl -s -o resp.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$BODY")
+          echo "IndexNow answered HTTP $CODE"; cat resp.txt
+          case "$CODE" in 200|202) ;; *) exit 1 ;; esac

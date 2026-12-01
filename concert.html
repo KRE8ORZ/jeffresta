@@ -122,6 +122,25 @@ nav a:hover{
     right:15px;
 }
 
+.swipe-hint{
+    display:none;
+    position:absolute;
+    right:12px;
+    bottom:12px;
+    padding:5px 11px;
+    border-radius:14px;
+    background:rgba(0,0,0,.55);
+    color:#fff;
+    font-size:.75rem;
+    letter-spacing:.05em;
+    pointer-events:none;
+    transition:opacity .6s ease;
+}
+
+.swipe-hint.is-hidden{
+    opacity:0;
+}
+
 .bottom-text{
     text-align:center;
     margin-top:15px;
@@ -180,6 +199,11 @@ nav a{
     display:none;
 }
 
+/* Phones have no arrows, so show a small swipe cue that fades away */
+.swipe-hint{
+    display:block;
+}
+
 }
 
 </style>
@@ -218,6 +242,8 @@ nav a{
 <button class="arrow arrow-left" type="button" aria-label="View previous concert photographs" onclick="scrollGallery(-900)">‹</button>
 
 <div class="gallery" id="gallery" aria-label="Concert photography gallery"></div>
+
+<div class="swipe-hint" id="swipe-hint" aria-hidden="true">Swipe &rsaquo;</div>
 
 <button class="arrow arrow-right" type="button" aria-label="View next concert photographs" onclick="scrollGallery(900)">›</button>
 
@@ -429,6 +455,15 @@ document.addEventListener('keydown', function(e){
         scrollGallery(-900);
     }
 });
+
+const swipeHint = document.getElementById('swipe-hint');
+
+function hideSwipeHint(){
+    swipeHint.classList.add('is-hidden');
+}
+
+gallery.addEventListener('scroll', hideSwipeHint, { once:true, passive:true });
+setTimeout(hideSwipeHint, 4000);
 
 </script>
 

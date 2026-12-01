@@ -82,6 +82,29 @@ nav a:hover{
     margin:0 auto;
 }
 
+/* Clickable areas laid over the collage, one per photo, scaling with it */
+.collage{
+    position:relative;
+    max-width:1050px;
+    margin:0 auto;
+}
+
+.collage .tile{
+    position:absolute;
+    display:block;
+    background:rgba(255,255,255,0);
+    transition:background .2s ease;
+}
+
+.collage .tile:hover{
+    background:rgba(255,255,255,.12);
+}
+
+.collage .tile:focus-visible{
+    outline:2px solid #111;
+    outline-offset:2px;
+}
+
 .bottom-text{
     text-align:center;
     margin-top:15px;
@@ -166,12 +189,28 @@ nav a{
 
 <div class="hero-wall">
 
+<div class="collage">
+
 <img
 src="landing-page-white.jpg"
 width="1698"
 height="1225"
 fetchpriority="high"
 alt="Photography portfolio collage featuring concert, ballet and performing arts images by Jeff Resta.">
+
+<a class="tile" href="concert.html" style="left:0.47%;top:0.65%;width:30.74%;height:32.00%" aria-label="Chris Cornell: view concert photography"></a>
+<a class="tile" href="concert.html" style="left:31.98%;top:0.65%;width:35.22%;height:32.00%" aria-label="Zakk Wylde: view concert photography"></a>
+<a class="tile" href="concert.html" style="left:67.90%;top:0.65%;width:31.27%;height:32.00%" aria-label="Rob Zombie: view concert photography"></a>
+<a class="tile" href="concert.html" style="left:0.47%;top:33.71%;width:15.19%;height:32.49%" aria-label="Roger Waters: view concert photography"></a>
+<a class="tile" href="concert.html" style="left:16.37%;top:33.71%;width:31.33%;height:32.49%" aria-label="Billy Idol: view concert photography"></a>
+<a class="tile" href="concert.html" style="left:48.41%;top:33.71%;width:15.55%;height:32.49%" aria-label="Alicia Keys: view concert photography"></a>
+<a class="tile" href="concert.html" style="left:64.66%;top:33.71%;width:34.86%;height:32.49%" aria-label="Chino Moreno: view concert photography"></a>
+<a class="tile" href="concert.html" style="left:0.47%;top:67.35%;width:15.08%;height:32.00%" aria-label="David Gray: view concert photography"></a>
+<a class="tile" href="ballet.html" style="left:16.49%;top:67.35%;width:34.81%;height:32.00%" aria-label="Texas Ballet Theater: view ballet photography"></a>
+<a class="tile" href="concert.html" style="left:52.30%;top:67.35%;width:15.61%;height:32.00%" aria-label="Hayley Williams: view concert photography"></a>
+<a class="tile" href="ballet-art.html" style="left:68.55%;top:67.35%;width:30.98%;height:32.00%" aria-label="Ballet Art: view ballet art"></a>
+
+</div>
 
 </div>
 

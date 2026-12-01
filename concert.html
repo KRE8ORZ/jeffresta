@@ -397,6 +397,11 @@ function scrollGallery(amount){
 }
 
 gallery.addEventListener('wheel', function(e){
+    // Let sideways trackpad swipes scroll natively
+    if(Math.abs(e.deltaX) > Math.abs(e.deltaY)){
+        return;
+    }
+
     e.preventDefault();
     gallery.scrollLeft += e.deltaY;
 }, { passive:false });

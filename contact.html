@@ -278,7 +278,13 @@ Send Message
 <div class="alternate-contact">
 
 <p>Alternate contact:</p>
-<p>jeff [at] jeffresta.com</p>
+<p id="alt-email"></p>
+<script>
+(function(){
+    var u=["j","e","f","f"].join(""),d=["moc","atserffej"].map(function(x){return x.split("").reverse().join("");}).reverse().join(".");
+    document.getElementById("alt-email").textContent=u+" [at] "+d;
+})();
+</script>
 
 </div>
 

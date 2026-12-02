@@ -125,6 +125,14 @@ nav a{
 
 }
 
+/* Turn off the press-and-hold "Save to Photos" menu and image dragging */
+img{
+    -webkit-touch-callout:none;
+    -webkit-user-drag:none;
+    -webkit-user-select:none;
+    user-select:none;
+}
+
 </style>
 <script>
 /* Old PhotoShelter links (site moved Nov 2026): send them to the closest gallery.
@@ -215,6 +223,16 @@ This page is no longer available. Click the image above or use the navigation me
 </div>
 
 </main>
+
+<script>
+/* Turn off right-click "Save Image" and dragging photos off the page */
+document.addEventListener('contextmenu', function(e){
+    if(e.target.tagName === 'IMG') e.preventDefault();
+});
+document.addEventListener('dragstart', function(e){
+    if(e.target.tagName === 'IMG') e.preventDefault();
+});
+</script>
 
 </body>
 </html>

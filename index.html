@@ -171,6 +171,14 @@ nav{
 
 }
 
+/* Turn off the press-and-hold "Save to Photos" menu and image dragging */
+img{
+    -webkit-touch-callout:none;
+    -webkit-user-drag:none;
+    -webkit-user-select:none;
+    user-select:none;
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -274,6 +282,16 @@ Featured work includes Roger Waters, Chris Cornell, Linkin Park, Paramore, Defto
 </div>
 
 </main>
+
+<script>
+/* Turn off right-click "Save Image" and dragging photos off the page */
+document.addEventListener('contextmenu', function(e){
+    if(e.target.tagName === 'IMG') e.preventDefault();
+});
+document.addEventListener('dragstart', function(e){
+    if(e.target.tagName === 'IMG') e.preventDefault();
+});
+</script>
 
 </body>
 </html>

@@ -38,7 +38,11 @@
 
     function moveTo(x){
         pos = x;
-        gallery.scrollTo({ left: x, behavior: 'instant' });
+        // Jump without the page's smooth scrolling. Works in every browser,
+        // including older iPhone Safari that doesn't know behavior 'instant'.
+        gallery.style.scrollBehavior = 'auto';
+        gallery.scrollLeft = x;
+        gallery.style.scrollBehavior = '';
     }
 
     function userTouched(){

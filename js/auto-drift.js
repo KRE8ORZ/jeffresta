@@ -3,7 +3,7 @@
  *
  * The strip creeps to the right on its own, like a slideshow.
  * It pauses while the mouse is over the photos and the moment someone
- * scrolls, swipes, taps or uses the arrows. It starts again after a few
+ * scrolls, swipes, taps or uses the arrows or keys. It starts again after a few
  * quiet seconds. At the end it fades out, jumps back to the start and
  * fades in. It stays off for visitors who ask their device for less motion.
  *
@@ -28,26 +28,37 @@
     function reducedMotion(){ return !!(motionQuery && motionQuery.matches); }
 
     var pos = gallery.scrollLeft;   // exact position, kept with fractions
+    var shown = Math.round(pos);    // whole pixel the strip is actually at
     var lastTime = null;
     var hovering = false;
     var looping = false;
+    var wasPaused = true;
     var userPausedUntil = Date.now() + START_DELAY;
     var atEndSince = null;
 
     gallery.style.transition = 'opacity ' + FADE_MS + 'ms ease';
 
+    // While drifting, turn off the page's smooth scrolling so each tiny step
+    // lands at once. iPhone Safari restarts a smooth scroll on every step
+    // otherwise and the strip never gets anywhere. Put it back when paused.
+    function setDrifting(on){
+        gallery.style.scrollBehavior = on ? 'auto' : '';
+    }
+
+    // Move in whole pixels only. iPhone Safari drops fractions of a pixel.
     function moveTo(x){
         pos = x;
-        // Jump without the page's smooth scrolling. Works in every browser,
-        // including older iPhone Safari that doesn't know behavior 'instant'.
-        gallery.style.scrollBehavior = 'auto';
-        gallery.scrollLeft = x;
-        gallery.style.scrollBehavior = '';
+        var whole = Math.round(x);
+        if(whole !== shown){
+            shown = whole;
+            gallery.scrollLeft = whole;
+        }
     }
 
     function userTouched(){
         userPausedUntil = Date.now() + RESUME_AFTER;
         atEndSince = null;
+        setDrifting(false);
     }
 
     // Anything the visitor does pauses the drift
@@ -58,25 +69,17 @@
 
     // Desktop: stay still while the mouse is over the photos
     wrapper.addEventListener('pointerenter', function(e){
-        if(e.pointerType === 'mouse'){ hovering = true; }
+        if(e.pointerType === 'mouse'){ hovering = true; setDrifting(false); }
     });
     wrapper.addEventListener('pointerleave', function(e){
         if(e.pointerType === 'mouse'){ hovering = false; userTouched(); }
     });
 
-    // Scrolling we did not cause (scrollbar, arrows, momentum) also pauses it
-    gallery.addEventListener('scroll', function(){
-        if(looping){ return; }
-        if(Math.abs(gallery.scrollLeft - pos) > 3){
-            pos = gallery.scrollLeft;
-            userTouched();
-        }
-    }, { passive:true });
-
     function loopToStart(){
         looping = true;
         gallery.style.opacity = '0';
         setTimeout(function(){
+            setDrifting(true);
             moveTo(0);
             gallery.style.opacity = '1';
             setTimeout(function(){
@@ -93,7 +96,21 @@
 
         var paused = hovering || looping || reducedMotion() || Date.now() < userPausedUntil;
 
-        if(!paused){
+        if(paused){
+            wasPaused = true;
+        } else {
+            if(wasPaused){
+                // Pick up from wherever the visitor left the strip
+                wasPaused = false;
+                setDrifting(true);
+                pos = gallery.scrollLeft;
+                shown = Math.round(pos);
+            }
+            // Something else moved the strip a long way. Carry on from there.
+            if(Math.abs(gallery.scrollLeft - shown) > 50){
+                pos = gallery.scrollLeft;
+                shown = Math.round(pos);
+            }
             var maxScroll = gallery.scrollWidth - gallery.clientWidth;
             if(maxScroll > 0){
                 if(pos >= maxScroll - 1){
